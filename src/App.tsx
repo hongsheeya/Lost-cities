@@ -14,7 +14,7 @@ export default function LostCities(){
  const api=async(payload:object,s:Session|null=session)=>{const response=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json',...(s?{Authorization:`Bearer ${s.token}`}:{})},body:JSON.stringify({...payload,...(s?{code:s.code}:{})})});const data=await response.json() as RoomView & {error?:string;token:string;room:RoomView};if(!response.ok)throw new Error(data.error||'연결할 수 없습니다.');return data;};
  useEffect(()=>{try{const s=JSON.parse(localStorage.getItem('lost-cities-session')||'null');if(s?.token&&s?.code){setSession(s);setScreen('lobby');}}catch{}},[]);
  useEffect(()=>{if(!session)return;let alive=true;let timer:ReturnType<typeof setTimeout>;const poll=async()=>{try{const r=await api({type:'sync'},session);if(alive){updateRoom(r);setOffline(false);if(r.game)setScreen('game');if(r.closed)setError('방이 종료되었습니다. 메인 메뉴에서 새 방을 만들어 주세요.');}}catch(e){if(alive){setOffline(true);setError((e as Error).message);}}finally{if(alive)timer=setTimeout(poll,1000);}};void poll();return()=>{alive=false;clearTimeout(timer);};},[session]);
- useEffect(()=>{if(!game||session||game.turn!==1||!['play','draw'].includes(game.phase))return;const timer=setTimeout(()=>{setGame(g=>g?applyAction(g,1,chooseAction(viewFor(g,1),difficulty)):g);},450);return()=>clearTimeout(timer);},[game,session,difficulty]);
+ useEffect(()=>{if(!game||session||game.turn!==1||!['play','draw'].includes(game.phase))return;const timer=setTimeout(()=>{setGame(g=>g?applyAction(g,1,chooseAction(viewFor(g,1),difficulty)):g);},700);return()=>clearTimeout(timer);},[game,session,difficulty]);
  const startAI=()=>{setSession(null);setRoom(null);setGame(newGame());setScreen('game');setError('');};
  const perform=async(fn:()=>Promise<void>)=>{if(requestRef.current)return;requestRef.current=true;setBusy(true);setError('');try{await fn();}catch(e){setError((e as Error).message);}finally{requestRef.current=false;setBusy(false);}};
  const enter=(type:'create'|'join')=>perform(async()=>{const data=await api({type,code:code.trim().toUpperCase()},null);const s={code:data.code,token:data.token};localStorage.setItem('lost-cities-session',JSON.stringify(s));setSession(s);updateRoom(data.room);setScreen('lobby');});
@@ -34,6 +34,7 @@ export default function LostCities(){
  <Dialog open={rules} onOpenChange={setRules}><DialogContent className="rules panel" showCloseButton={false} aria-describedby={undefined}><button className="close secondary" onClick={()=>setRules(false)} aria-label="닫기"><X/></button><p className="eyebrow">FIELD GUIDE</p><DialogTitle>탐험가의 안내서</DialogTitle><h3>① 한 장을 놓거나 버리세요</h3><p>같은 색상의 탐험대에 숫자를 엄격한 오름차순으로 놓습니다. 투자(×)는 숫자보다 먼저, 최대 3장까지 놓을 수 있습니다.</p><h3>② 한 장을 가져오세요</h3><p>덱 또는 색상별 버림 더미의 맨 위 카드를 가져옵니다. 이번 턴에 방금 버린 카드는 바로 가져올 수 없습니다.</p><h3>탐험은 신중하게, 투자는 과감하게</h3><p>탐험 점수 = (숫자 합계 − 20) × (투자 카드 수 + 1). 8장 이상이면 추가 20점. 시작하지 않은 탐험대는 0점입니다.</p><h3>세 번의 여정</h3><p>덱의 마지막 카드를 가져오면 라운드가 끝납니다. 3라운드 누적 점수가 높으면 승리합니다. 동점은 무승부입니다.</p><button className="primary full" onClick={()=>setRules(false)}>준비됐어요</button></DialogContent></Dialog>
  </main>;
 }
+
 
 
 
