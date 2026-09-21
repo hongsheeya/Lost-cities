@@ -1,0 +1,9 @@
+{
+  "against": "baseline",
+  "rounds": 100,
+  "wins": 76,
+  "draws": 3,
+  "winRate": 0.775,
+  "meanMargin": 18.04,
+  "maxDecisionMs": 166.76940000000013
+}

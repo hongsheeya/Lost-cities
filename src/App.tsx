@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Compass,ArrowRight,Bot,Users,Copy,Check,ArrowLeft,BookOpen,X,Globe} from 'lucide-react';
 import {newGame,applyAction,viewFor,type Game,type View,type Action} from './game/engine';
 import {chooseAction,type Difficulty} from './game/ai';
+import AIWorker from './game/ai.worker?worker';
 import {GameTable} from './components/GameTable';
 import {Card} from './components/Card';
 import {Dialog,DialogContent,DialogTitle} from '../components/ui/dialog';
@@ -14,7 +15,23 @@ export default function LostCities(){
  const api=async(payload:object,s:Session|null=session)=>{const response=await fetch('/api/room',{method:'POST',headers:{'Content-Type':'application/json',...(s?{Authorization:`Bearer ${s.token}`}:{})},body:JSON.stringify({...payload,...(s?{code:s.code}:{})})});const data=await response.json() as RoomView & {error?:string;token:string;room:RoomView};if(!response.ok)throw new Error(data.error||'연결할 수 없습니다.');return data;};
  useEffect(()=>{try{const s=JSON.parse(localStorage.getItem('lost-cities-session')||'null');if(s?.token&&s?.code){setSession(s);setScreen('lobby');}}catch{}},[]);
  useEffect(()=>{if(!session)return;let alive=true;let timer:ReturnType<typeof setTimeout>;const poll=async()=>{try{const r=await api({type:'sync'},session);if(alive){updateRoom(r);setOffline(false);if(r.game)setScreen('game');if(r.closed)setError('방이 종료되었습니다. 메인 메뉴에서 새 방을 만들어 주세요.');}}catch(e){if(alive){setOffline(true);setError((e as Error).message);}}finally{if(alive)timer=setTimeout(poll,1000);}};void poll();return()=>{alive=false;clearTimeout(timer);};},[session]);
- useEffect(()=>{if(!game||session||game.turn!==1||!['play','draw'].includes(game.phase))return;const timer=setTimeout(()=>{setGame(g=>g?applyAction(g,1,chooseAction(viewFor(g,1),difficulty)):g);},700);return()=>clearTimeout(timer);},[game,session,difficulty]);
+
+ useEffect(()=>{
+  if(!game||session||game.turn!==1||!['play','draw'].includes(game.phase))return;
+  const snapshot=viewFor(game,1),started=performance.now();
+  let worker:Worker|undefined,timer:ReturnType<typeof setTimeout>|undefined,cancelled=false;
+  const finish=(action:Action)=>{
+   if(cancelled)return;
+   timer=setTimeout(()=>setGame(g=>g&&g.id===snapshot.id&&g.revision===snapshot.revision?applyAction(g,1,action):g),Math.max(0,650-(performance.now()-started)));
+  };
+  try{
+   worker=new AIWorker();
+   worker.onmessage=event=>{if(event.data.id!==snapshot.id||event.data.revision!==snapshot.revision)return;if(event.data.error)finish(chooseAction(snapshot,'Normal'));else finish(event.data.action);};
+   worker.onerror=()=>finish(chooseAction(snapshot,'Normal'));
+   worker.postMessage({view:snapshot,level:difficulty});
+  }catch{finish(chooseAction(snapshot,'Normal'));}
+  return()=>{cancelled=true;worker?.terminate();if(timer)clearTimeout(timer);};
+ },[game,session,difficulty]);
  const startAI=()=>{setSession(null);setRoom(null);setGame(newGame());setScreen('game');setError('');};
  const perform=async(fn:()=>Promise<void>)=>{if(requestRef.current)return;requestRef.current=true;setBusy(true);setError('');try{await fn();}catch(e){setError((e as Error).message);}finally{requestRef.current=false;setBusy(false);}};
  const enter=(type:'create'|'join')=>perform(async()=>{const data=await api({type,code:code.trim().toUpperCase()},null);const s={code:data.code,token:data.token};localStorage.setItem('lost-cities-session',JSON.stringify(s));setSession(s);updateRoom(data.room);setScreen('lobby');});
@@ -23,7 +40,7 @@ export default function LostCities(){
  const resetLocal=()=>{localStorage.removeItem('lost-cities-session');setSession(null);setRoom(null);setGame(null);setError('');setScreen('menu');};
  const v=session?room?.game:game?viewFor(game,0):null;
  useEffect(()=>{const ctx=(document as unknown as {modelContext?:{registerTool:(t:unknown,o:unknown)=>void}}).modelContext;if(!ctx)return;const lifecycle=new AbortController();try{ctx.registerTool({name:'read_expedition',description:'현재 플레이어에게 공개된 탐험 상태를 읽습니다.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:()=>v??{screen}}, {signal:lifecycle.signal});}catch{}return()=>lifecycle.abort();},[v,screen]);
- return <main data-ready={ready}><header className="site-header"><button className="brand" onClick={()=>screen==='game'||screen==='lobby'?setRules(true):setScreen('menu')} aria-label="Lost Cities"><Compass/><span>LOST CITIES<small>THE EXPEDITION</small></span></button><nav>{v&&<span className="round-label">ROUND <b>{v.round}</b> / 3</span>}{session&&<span className="room-label">ROOM {session.code}</span>}<button className="text-button" onClick={()=>setRules(true)}><BookOpen size={17}/> 게임 방법</button>{(screen==='game'||screen==='lobby')&&<button className="text-button" onClick={leave}>나가기</button>}</nav></header>
+ return <main data-ready={ready} className={screen==='game'&&v&&!['result','finished'].includes(v.phase)?'playing':''}><header className="site-header"><button className="brand" onClick={()=>screen==='game'||screen==='lobby'?setRules(true):setScreen('menu')} aria-label="Lost Cities"><Compass/><span>LOST CITIES<small>THE EXPEDITION</small></span></button><nav>{v&&<span className="round-label">ROUND <b>{v.round}</b> / 3</span>}{session&&<span className="room-label">ROOM {session.code}</span>}<button className="text-button" onClick={()=>setRules(true)}><BookOpen size={17}/> 게임 방법</button>{(screen==='game'||screen==='lobby')&&<button className="text-button" onClick={leave}>나가기</button>}</nav></header>
  {error&&<div className="error" role="alert">{error}<button aria-label="오류 닫기" onClick={()=>setError('')}><X size={16}/></button>{offline&&<button onClick={resetLocal}>메인 메뉴로</button>}</div>}
  {screen==='menu'&&<section className="main-menu"><div className="menu-copy"><p className="eyebrow"><span/> YOUR NEXT ADVENTURE</p><h1>미지의 도시,<br/><em>당신의 한 수.</em></h1><p className="intro">다섯 개의 탐험대. 여덟 장의 카드.<br/>어디까지 나아갈지는 당신의 선택입니다.</p><div className="mode-options"><button onClick={()=>setScreen('ai')} className="mode-card"><span className="mode-icon"><Bot/></span><span><strong>AI와 플레이</strong><small>나만의 속도로, 새로운 전략으로</small></span><ArrowRight/></button><button onClick={()=>setScreen('online')} className="mode-card"><span className="mode-icon"><Users/></span><span><strong>친구와 온라인 플레이</strong><small>서로 다른 곳에서, 같은 탐험을</small></span><ArrowRight/></button></div><div className="menu-meta"><span>2 PLAYERS</span><i/><span>3 ROUNDS</span><i/><span>ONE GREAT JOURNEY</span></div></div><div className="menu-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><span className="north">N</span><Compass className="big-compass" strokeWidth={.6}/><div className="display-cards"><Card card={{id:'a',color:'blue',value:7}}/><Card card={{id:'b',color:'yellow',value:0}}/><Card card={{id:'c',color:'green',value:9}}/></div><p className="art-caption">FORTUNE FAVORS THE EXPLORER</p><span className="coord">25° 20′ N &nbsp; 32° 33′ E</span></div></section>}
  {screen==='ai'&&<section className="setup panel"><button className="text-button" onClick={()=>setScreen('menu')}><ArrowLeft size={17}/> 돌아가기</button><Bot className="setup-icon"/><p className="eyebrow">SOLO EXPEDITION</p><h1>어떤 탐험을 떠날까요?</h1><p>당신에게 맞는 상대를 선택하세요.</p><div className="difficulty">{(['Easy','Normal','Hard'] as Difficulty[]).map((d,i)=><button key={d} className={d===difficulty?'chosen':''} onClick={()=>setDifficulty(d)}><span>0{i+1}</span><strong>{d}</strong><small>{['가볍게 규칙 익히기','전략을 연습하는 탐험','빈틈을 읽는 도전자'][i]}</small></button>)}</div><button className="primary full" onClick={startAI}>탐험 시작 <ArrowRight size={18}/></button></section>}

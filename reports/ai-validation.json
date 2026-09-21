@@ -1,0 +1,23 @@
+{
+  "weights": {
+    "future": 0.9,
+    "risk": 1,
+    "denial": 0.45,
+    "tempo": 2,
+    "drawThreshold": 1.1
+  },
+  "baseline": {
+    "rounds": 200,
+    "winRate": 0.7425,
+    "meanMargin": 16.51,
+    "meanScore": 31.065,
+    "maxDecisionMs": 7.3596
+  },
+  "selfPlay": {
+    "rounds": 100,
+    "winRate": 0.505,
+    "meanMargin": -2.8,
+    "meanScore": 31.88,
+    "maxDecisionMs": 3.6300000000010186
+  }
+}

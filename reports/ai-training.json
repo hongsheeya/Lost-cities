@@ -1,0 +1,391 @@
+{
+  "method": "seeded policy weight search with baseline and planner self-play",
+  "seed": 98117,
+  "trainingRounds": 768,
+  "results": [
+    {
+      "weights": {
+        "future": 0.9,
+        "risk": 1,
+        "denial": 0.45,
+        "tempo": 2,
+        "drawThreshold": 1.1
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.8125,
+        "meanMargin": 20.46875,
+        "meanScore": 33.9375,
+        "maxDecisionMs": 3.411599999999453
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.59375,
+        "meanMargin": 3.75,
+        "meanScore": 31.4375,
+        "maxDecisionMs": 2.9072999999989406
+      },
+      "fitness": 0.7359375
+    },
+    {
+      "weights": {
+        "future": 0.65,
+        "risk": 1,
+        "denial": 0.8,
+        "tempo": 1.2,
+        "drawThreshold": 0.6
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.8125,
+        "meanMargin": 21.75,
+        "meanScore": 31.6875,
+        "maxDecisionMs": 2.582499999999982
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5625,
+        "meanMargin": 9.5625,
+        "meanScore": 36,
+        "maxDecisionMs": 2.221900000000005
+      },
+      "fitness": 0.7250000000000001
+    },
+    {
+      "weights": {
+        "future": 0.72,
+        "risk": 0.65,
+        "denial": 0.75,
+        "tempo": 1.2,
+        "drawThreshold": 1.1
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.84375,
+        "meanMargin": 22.75,
+        "meanScore": 33.78125,
+        "maxDecisionMs": 7.5201000000000136
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5,
+        "meanMargin": 0,
+        "meanScore": 30.6875,
+        "maxDecisionMs": 2.8220999999999776
+      },
+      "fitness": 0.7234375
+    },
+    {
+      "weights": {
+        "future": 0.65,
+        "risk": 0.3,
+        "denial": 1.1,
+        "tempo": 2,
+        "drawThreshold": 1.8
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.84375,
+        "meanMargin": 24.71875,
+        "meanScore": 35.0625,
+        "maxDecisionMs": 2.641299999999319
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5,
+        "meanMargin": -3.4375,
+        "meanScore": 24.5625,
+        "maxDecisionMs": 2.345499999999447
+      },
+      "fitness": 0.7234375
+    },
+    {
+      "weights": {
+        "future": 0.9,
+        "risk": 0.65,
+        "denial": 0.45,
+        "tempo": 1.2,
+        "drawThreshold": 0.6
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.765625,
+        "meanMargin": 19.78125,
+        "meanScore": 33.96875,
+        "maxDecisionMs": 3.147799999998824
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.625,
+        "meanMargin": 3.1875,
+        "meanScore": 34.6875,
+        "maxDecisionMs": 2.9262000000016997
+      },
+      "fitness": 0.71640625
+    },
+    {
+      "weights": {
+        "future": 0.65,
+        "risk": 1,
+        "denial": 1.1,
+        "tempo": 1.2,
+        "drawThreshold": 1.8
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.8125,
+        "meanMargin": 25.3125,
+        "meanScore": 35.125,
+        "maxDecisionMs": 2.8374000000003434
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5,
+        "meanMargin": 7,
+        "meanScore": 32.6875,
+        "maxDecisionMs": 2.6710999999995693
+      },
+      "fitness": 0.703125
+    },
+    {
+      "weights": {
+        "future": 1.1,
+        "risk": 0.65,
+        "denial": 1.1,
+        "tempo": 0.5,
+        "drawThreshold": 0.6
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.796875,
+        "meanMargin": 24.46875,
+        "meanScore": 37.65625,
+        "maxDecisionMs": 3.658300000000054
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5,
+        "meanMargin": 4.375,
+        "meanScore": 32,
+        "maxDecisionMs": 2.8029999999998836
+      },
+      "fitness": 0.6929687499999999
+    },
+    {
+      "weights": {
+        "future": 0.4,
+        "risk": 1,
+        "denial": 1.1,
+        "tempo": 1.2,
+        "drawThreshold": 1.1
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.78125,
+        "meanMargin": 16.0625,
+        "meanScore": 35.03125,
+        "maxDecisionMs": 2.2340000000003783
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5,
+        "meanMargin": -7.4375,
+        "meanScore": 25.1875,
+        "maxDecisionMs": 2.2034999999996217
+      },
+      "fitness": 0.6828125
+    },
+    {
+      "weights": {
+        "future": 0.65,
+        "risk": 0.3,
+        "denial": 1.1,
+        "tempo": 2,
+        "drawThreshold": 0.6
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.8125,
+        "meanMargin": 24.34375,
+        "meanScore": 33.875,
+        "maxDecisionMs": 2.597300000001269
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.4375,
+        "meanMargin": -0.0625,
+        "meanScore": 27,
+        "maxDecisionMs": 2.3660000000018044
+      },
+      "fitness": 0.68125
+    },
+    {
+      "weights": {
+        "future": 0.9,
+        "risk": 0.65,
+        "denial": 0.45,
+        "tempo": 0.5,
+        "drawThreshold": 1.1
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.703125,
+        "meanMargin": 13.125,
+        "meanScore": 34.40625,
+        "maxDecisionMs": 4.477600000001985
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.59375,
+        "meanMargin": 1.75,
+        "meanScore": 29.0625,
+        "maxDecisionMs": 2.902200000000448
+      },
+      "fitness": 0.66484375
+    },
+    {
+      "weights": {
+        "future": 1.1,
+        "risk": 0.65,
+        "denial": 0.8,
+        "tempo": 0.5,
+        "drawThreshold": 1.8
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.75,
+        "meanMargin": 18.90625,
+        "meanScore": 36.15625,
+        "maxDecisionMs": 3.4398000000001048
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5,
+        "meanMargin": 6.9375,
+        "meanScore": 36.5625,
+        "maxDecisionMs": 3.3698999999996886
+      },
+      "fitness": 0.6625000000000001
+    },
+    {
+      "weights": {
+        "future": 1.1,
+        "risk": 0.65,
+        "denial": 0.45,
+        "tempo": 1.2,
+        "drawThreshold": 1.8
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.6875,
+        "meanMargin": 14.15625,
+        "meanScore": 35.90625,
+        "maxDecisionMs": 2.9317000000000917
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.5,
+        "meanMargin": 5.5625,
+        "meanScore": 31.5,
+        "maxDecisionMs": 2.6379999999990105
+      },
+      "fitness": 0.621875
+    },
+    {
+      "weights": {
+        "future": 0.4,
+        "risk": 1,
+        "denial": 0.8,
+        "tempo": 2,
+        "drawThreshold": 0.6
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.75,
+        "meanMargin": 17.1875,
+        "meanScore": 30.71875,
+        "maxDecisionMs": 2.5767999999989115
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.375,
+        "meanMargin": -14.1875,
+        "meanScore": 26.4375,
+        "maxDecisionMs": 2.058999999997468
+      },
+      "fitness": 0.61875
+    },
+    {
+      "weights": {
+        "future": 1.1,
+        "risk": 0.3,
+        "denial": 0.45,
+        "tempo": 0.5,
+        "drawThreshold": 1.1
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.671875,
+        "meanMargin": 19.9375,
+        "meanScore": 33.375,
+        "maxDecisionMs": 4.087700000000041
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.4375,
+        "meanMargin": -3.375,
+        "meanScore": 27,
+        "maxDecisionMs": 3.9738999999972293
+      },
+      "fitness": 0.58984375
+    },
+    {
+      "weights": {
+        "future": 1.1,
+        "risk": 0.3,
+        "denial": 0.45,
+        "tempo": 1.2,
+        "drawThreshold": 1.8
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.640625,
+        "meanMargin": 18.625,
+        "meanScore": 34.5625,
+        "maxDecisionMs": 4.1788999999989755
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.4375,
+        "meanMargin": -8.9375,
+        "meanScore": 20.4375,
+        "maxDecisionMs": 6.551800000001094
+      },
+      "fitness": 0.56953125
+    },
+    {
+      "weights": {
+        "future": 1.1,
+        "risk": 0.3,
+        "denial": 0.8,
+        "tempo": 2,
+        "drawThreshold": 1.1
+      },
+      "baseline": {
+        "rounds": 32,
+        "winRate": 0.625,
+        "meanMargin": 18.46875,
+        "meanScore": 31.46875,
+        "maxDecisionMs": 4.300500000001193
+      },
+      "selfPlay": {
+        "rounds": 16,
+        "winRate": 0.4375,
+        "meanMargin": -2.4375,
+        "meanScore": 25,
+        "maxDecisionMs": 3.2457999999969616
+      },
+      "fitness": 0.559375
+    }
+  ]
+}

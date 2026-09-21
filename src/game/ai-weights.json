@@ -1,0 +1,7 @@
+{
+  "future": 0.9,
+  "risk": 1,
+  "denial": 0.45,
+  "tempo": 2,
+  "drawThreshold": 1.1
+}

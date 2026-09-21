@@ -1,0 +1,132 @@
+import {COLORS,canPlay,calculateExpeditionScore,createDeck,type Action,type Card,type Color,type Piles,type View} from './engine';
+
+export type Weights={future:number;risk:number;denial:number;tempo:number;drawThreshold:number};
+export const DEFAULT_WEIGHTS:Weights={future:.72,risk:.65,denial:.75,tempo:1.2,drawThreshold:1.1};
+export type Plan={value:number;cards:string[];colors:Color[];turns:number};
+const sum=(cards:Card[])=>cards.reduce((n,c)=>n+c.value,0);
+
+export function unseenCards(v:View):Card[]{
+ const seen=new Set([...v.players[v.me].hand,...Object.values(v.discards).flat(),...v.players.flatMap(p=>Object.values(p.expeditions).flat())].map(c=>c.id));
+ return createDeck().filter(c=>!seen.has(c.id));
+}
+export function turnBudget(v:View):number{
+ // At draw time the current play is already spent. A discard draw may save a turn.
+ return Math.max(0,v.phase==='draw'?Math.floor(v.deckCount/2):Math.ceil(v.deckCount/2));
+}
+
+/** Exact subset allocation of the known hand, plus conservative unknown-card value.
+ * Every color competes for the SAME remaining turns, rather than claiming all of them.
+ */
+export function planHand(v:View,budget=turnBudget(v),weights=DEFAULT_WEIGHTS,unknown=unseenCards(v)):Plan{
+ const player=v.players[v.me],enemy=v.players[1-v.me];
+ const limit=Math.min(32,Math.max(0,budget));
+ let dp:(Plan|null)[]=Array(limit+1).fill(null);dp[0]={value:0,cards:[],colors:[],turns:0};
+ for(const color of COLORS){
+  const ex=player.expeditions[color],last=ex.at(-1)?.value??0;
+  const hand=player.hand.filter(c=>c.color===color&&canPlay(ex,c)).sort((a,b)=>a.value-b.value);
+  const candidates=unknown.filter(c=>c.color===color&&c.value>last);
+  const opposing=enemy.expeditions[color];
+  const base=calculateExpeditionScore(ex),options:Plan[]=[];
+  for(let mask=0;mask<1<<hand.length;mask++){
+   const chosen=hand.filter((_,i)=>mask&(1<<i)),cost=chosen.length;
+   if(cost>limit)continue;
+   if(!ex.length&&!cost){options.push({value:0,cards:[],colors:[],turns:0});continue;}
+   const combined=[...ex,...chosen];
+   const multiplier=1+combined.filter(c=>!c.value).length;
+   const exact=calculateExpeditionScore(combined);
+   options.push({value:exact,cards:chosen.map(c=>c.id),colors:combined.length?[color]:[],turns:cost});
+   const remaining=Math.max(0,limit-cost);
+   // Opponent investments/commitment make contested unseen cards harder to obtain.
+   const contest=opposing.length?Math.max(.35,1-opposing.filter(c=>!c.value).length*.18-.18):1;
+   const probability=Math.min(.40,remaining/Math.max(1,unknown.length)*weights.future*contest);
+   const futureCount=Math.min(remaining,candidates.length*probability);
+   const futureSum=sum(candidates)*(candidates.length?futureCount/candidates.length:0);
+   const futureBonus=combined.length<8&&combined.length+futureCount>=8?12:0;
+   const variance=candidates.reduce((n,c)=>n+c.value*c.value*probability*(1-probability),0);
+   const exposure=Math.max(0,20-sum(combined));
+   const risk=Math.min(exposure,Math.sqrt(variance))*weights.risk*multiplier;
+   // A new wager without enough numbered cards is a liability, not free potential.
+   const wagerRisk=ex.length?0:Math.max(0,18-sum(chosen))*Math.max(0,multiplier-1)*.55;
+   const value=exact+futureSum*multiplier+futureBonus-risk-wagerRisk;
+   const reserved=Math.min(remaining,Math.ceil(futureCount));
+   options.push({value:Math.max(cost===0?base:-Infinity,value),cards:chosen.map(c=>c.id),colors:combined.length?[color]:[],turns:cost+reserved});
+  }
+  const next:(Plan|null)[]=Array(limit+1).fill(null);
+  for(let t=0;t<=limit;t++)if(dp[t])for(const option of options){
+   const n=t+option.turns;if(n>limit)continue;
+   const value=dp[t]!.value+option.value;
+   if(!next[n]||value>next[n]!.value)next[n]={value,cards:[...dp[t]!.cards,...option.cards],colors:[...dp[t]!.colors,...option.colors],turns:n};
+  }
+  dp=next;
+ }
+ return dp.filter((p):p is Plan=>!!p).sort((a,b)=>b.value-a.value)[0]??{value:0,cards:[],colors:[],turns:0};
+}
+
+export function opponentGift(v:View,c:Card):number{
+ const ex=v.players[1-v.me].expeditions[c.color];
+ if(!canPlay(ex,c)||v.deckCount<=1)return 0;
+ const multiplier=1+ex.filter(x=>!x.value).length;
+ if(!c.value)return ex.length?Math.max(0,sum(ex)-15):2;
+ if(ex.length)return c.value*multiplier+(ex.length===7?20:0);
+ return Math.max(0,c.value-4)*.7;
+}
+
+function afterPlay(v:View,action:Action):View{
+ if(action.type!=='play'&&action.type!=='discard')throw new Error('Expected card action');
+ const card=v.players[v.me].hand.find(c=>c.id===action.cardId)!;
+ const self=v.players[v.me];
+ const next={...v,players:[...v.players] as View['players'],discards:{...v.discards},phase:'draw' as const,forbidden:action.type==='discard'?card.color:null};
+ next.players[v.me]={...self,hand:self.hand.filter(c=>c.id!==card.id),handCount:self.hand.length-1,expeditions:{...self.expeditions}};
+ if(action.type==='play')next.players[v.me].expeditions[card.color]=[...self.expeditions[card.color],card];
+ else next.discards[card.color]=[...v.discards[card.color],card];
+ return next;
+}
+export function rankActions(v:View,weights=DEFAULT_WEIGHTS):{action:Action;score:number}[]{
+ const budget=turnBudget(v),unknown=unseenCards(v),self=v.players[v.me];
+ const result:{action:Action;score:number}[]=[];
+ for(const card of self.hand){
+  if(canPlay(self.expeditions[card.color],card)){
+   const action:Action={type:'play',cardId:card.id};
+   const next=afterPlay(v,action);
+   const plan=planHand(next,Math.max(0,budget-1),weights,unknown);
+   const ex=self.expeditions[card.color];
+   const gain=calculateExpeditionScore([...ex,card])-calculateExpeditionScore(ex);
+   const progress=weights.tempo+(budget<4?Math.max(0,gain)*.04:0);
+   result.push({action,score:plan.value+progress});
+  }
+  const action:Action={type:'discard',cardId:card.id};
+  const next=afterPlay(v,action);
+  result.push({action,score:planHand(next,Math.max(0,budget-1),weights,unknown).value-opponentGift(v,card)*weights.denial});
+ }
+ return result.sort((a,b)=>b.score-a.score);
+}
+function addDraw(v:View,c:Card,source:'deck'|Color):View{
+ const self=v.players[v.me],players=[...v.players] as View['players'];
+ players[v.me]={...self,hand:[...self.hand,c],handCount:self.handCount+1};
+ return {...v,players,deckCount:v.deckCount-(source==='deck'?1:0),discards:source==='deck'?v.discards:{...v.discards,[source]:v.discards[source].slice(0,-1)}};
+}
+export function chooseDraw(v:View,weights=DEFAULT_WEIGHTS):Action{
+ const unknown=unseenCards(v);
+ const deckBudget=Math.floor(Math.max(0,v.deckCount-1)/2);
+ const pileBudget=Math.floor(v.deckCount/2);
+ const base=planHand(v,deckBudget,weights,unknown).value;
+ let deckValue=base;
+ if(deckBudget>0&&unknown.length)deckValue=unknown.reduce((n,c)=>n+planHand(addDraw(v,c,'deck'),deckBudget,weights,unknown.filter(x=>x.id!==c.id)).value,0)/unknown.length;
+ // Depleting the final card ends the round immediately; future cards have zero value.
+ if(v.deckCount===1)return {type:'draw',source:'deck'};
+ let best=deckValue+weights.drawThreshold,source:'deck'|Color='deck';
+ for(const color of COLORS){
+  const card=v.discards[color].at(-1);if(!card||v.forbidden===color)continue;
+  const next=addDraw(v,card,color);
+  const plan=planHand(next,pileBudget,weights,unknown);
+  const value=plan.value;
+  const without=planHand(v,pileBudget,weights,unknown);
+  const useful=plan.cards.includes(card.id)&&value>without.value+.25;
+  const extendsPlan=v.deckCount<=8&&without.cards.length>deckBudget&&without.value>base+weights.drawThreshold&&!v.discarded[v.me].some(c=>c.id===card.id);
+  if(!useful&&!extendsPlan)continue;
+  const denial=opponentGift(v,card)*weights.denial*.22;
+  if(value+denial>best){best=value+denial;source=color;}
+ }
+ return {type:'draw',source};
+}
+export function plannerAction(v:View,weights=DEFAULT_WEIGHTS):Action{return v.phase==='draw'?chooseDraw(v,weights):rankActions(v,weights)[0].action;}

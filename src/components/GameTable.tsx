@@ -3,6 +3,7 @@ import {Flag,Layers,ArrowDown,Compass} from 'lucide-react';
 import {COLORS,labels,symbols,calculateExpeditionScore,canPlay,type View,type Action} from '../game/engine';
 import {Card,CardFace} from './Card';
 import {useActionFeedback} from './useActionFeedback';
+import {ExpeditionStack} from './ExpeditionStack';
 
 export function GameTable({v,send,busy,opponent,onReplay,onHome,host=true}:{v:View;send:(a:Action)=>void;busy:boolean;opponent:string;onReplay:()=>void;onHome:()=>void;host?:boolean}) {
  const [selected,setSelected]=useState<string|null>(null);
@@ -19,9 +20,7 @@ export function GameTable({v,send,busy,opponent,onReplay,onHome,host=true}:{v:Vi
     const possible=mine&&card&&canPlay(cards,card,color)&&myTurn&&v.phase==='play';
     return <button key={color} className={`expedition ${color} ${possible?'possible':''}`} disabled={!possible||busy} onClick={()=>card&&act({type:'play',cardId:card.id,color})} aria-label={`${mine?'내':'상대'} ${labels[color]} 탐험대`}>
      <span className="exp-label"><span>{symbols[color]} {labels[color]}</span><b>{calculateExpeditionScore(cards)}<small> 점</small></b></span>
-     <span className="expedition-stack">
-      {cards.length?cards.map((item,index)=><span key={`${v.id}-${v.round}-${item.id}`} className={`stack-card illustrated ${color} ${!item.value?'investment':''}`} style={{'--card-index':index} as CSSProperties} data-card-id={item.id} aria-label={`${labels[color]} ${item.value||'투자'}`}><CardFace card={item}/></span>):<span className={`empty-slot illustrated ${color}`}><span className="card-art"/><span className="empty-caption">{possible?'탐험 시작 +':'미개척'}</span></span>}
-     </span>
+     <ExpeditionStack cards={cards} color={color} possible={!!possible} gameKey={v.id+'-'+v.round}/>
      <span className="exp-foot">{cards.length?`${cards.length}장 · ×${1+cards.filter(x=>!x.value).length}`:'카드를 쌓아 탐험하세요'}</span>
     </button>;
    })}
