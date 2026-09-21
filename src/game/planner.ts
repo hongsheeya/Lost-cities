@@ -46,7 +46,10 @@ export function planHand(v:View,budget=turnBudget(v),weights=DEFAULT_WEIGHTS,unk
    const exposure=Math.max(0,20-sum(combined));
    const risk=Math.min(exposure,Math.sqrt(variance))*weights.risk*multiplier;
    // A new wager without enough numbered cards is a liability, not free potential.
-   const wagerRisk=ex.length?0:Math.max(0,18-sum(chosen))*Math.max(0,multiplier-1)*.55;
+   // The same wager must have the same risk before and after it is laid down.
+   // Previously the opening surcharge vanished after playing one wager, which
+   // made keeping two wagers look worse than discarding them and playing one.
+   const wagerRisk=Math.max(0,20-sum(combined)-futureSum)*Math.max(0,multiplier-1)*.55;
    const value=exact+futureSum*multiplier+futureBonus-risk-wagerRisk;
    const reserved=Math.min(remaining,Math.ceil(futureCount));
    options.push({value:Math.max(cost===0?base:-Infinity,value),cards:chosen.map(c=>c.id),colors:combined.length?[color]:[],turns:cost+reserved});
@@ -66,9 +69,10 @@ export function opponentGift(v:View,c:Card):number{
  const ex=v.players[1-v.me].expeditions[c.color];
  if(!canPlay(ex,c)||v.deckCount<=1)return 0;
  const multiplier=1+ex.filter(x=>!x.value).length;
- if(!c.value)return ex.length?Math.max(0,sum(ex)-15):2;
- if(ex.length)return c.value*multiplier+(ex.length===7?20:0);
- return Math.max(0,c.value-4)*.7;
+ if(!c.value)return ex.length?8+ex.length*3:3;
+ if(ex.length)return c.value*multiplier+(ex.length===7?20:0)+4;
+ const collected=(v.events??[]).filter(e=>e.actor!==v.me&&e.type==='draw'&&e.source===c.color).length;
+ return Math.max(0,c.value-4)*.7+collected*(c.value||6)*.8;
 }
 
 function afterPlay(v:View,action:Action):View{
@@ -83,6 +87,8 @@ function afterPlay(v:View,action:Action):View{
 }
 export function rankActions(v:View,weights=DEFAULT_WEIGHTS):{action:Action;score:number}[]{
  const budget=turnBudget(v),unknown=unseenCards(v),self=v.players[v.me];
+ const target=planHand(v,budget,weights,unknown);
+ const planned=new Set(target.cards);
  const result:{action:Action;score:number}[]=[];
  for(const card of self.hand){
   if(canPlay(self.expeditions[card.color],card)){
@@ -92,11 +98,18 @@ export function rankActions(v:View,weights=DEFAULT_WEIGHTS):{action:Action;score
    const ex=self.expeditions[card.color];
    const gain=calculateExpeditionScore([...ex,card])-calculateExpeditionScore(ex);
    const progress=weights.tempo+(budget<4?Math.max(0,gain)*.04:0);
-   result.push({action,score:plan.value+progress});
+   const lower=self.hand.filter(c=>c.color===card.color&&c.id!==card.id&&canPlay(ex,c)&&((c.value<card.value)||(!c.value&&card.value>0)));
+   const skipped=lower.filter(c=>planned.has(c.id));
+   const sequenceCost=budget>lower.length+1?skipped.reduce((n,c)=>n+(c.value||8),0)*2:0;
+   const missingLower=unknown.some(c=>c.color===card.color&&c.value>(ex.at(-1)?.value??0)&&c.value<card.value);
+   const supported=ex.length>0||sum(self.hand.filter(c=>c.color===card.color))>=20;
+   const safeProgress=supported&&planned.has(card.id)&&(!card.value||!missingLower)?6:0;
+   result.push({action,score:plan.value+progress-sequenceCost+(planned.has(card.id)?3:0)+safeProgress});
   }
   const action:Action={type:'discard',cardId:card.id};
   const next=afterPlay(v,action);
-  result.push({action,score:planHand(next,Math.max(0,budget-1),weights,unknown).value-opponentGift(v,card)*weights.denial});
+  const retention=planned.has(card.id)?12:0;
+  result.push({action,score:planHand(next,Math.max(0,budget-1),weights,unknown).value-opponentGift(v,card)*Math.max(1.25,weights.denial)-retention});
  }
  return result.sort((a,b)=>b.score-a.score);
 }

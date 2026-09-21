@@ -39,9 +39,11 @@ export function GameTable({v,send,busy,opponent,onReplay,onHome,host=true}:{v:Vi
     <button className={`deck ${myTurn&&v.phase==='draw'?'possible':''}`} disabled={!myTurn||v.phase!=='draw'||busy} onClick={()=>act({type:'draw',source:'deck'})} aria-label="덱에서 가져오기"><span key={v.deckCount} className="deck-face"><Compass size={33}/><strong>{v.deckCount}</strong><span>드로우 덱</span></span></button>
     <div className="discard-grid">{COLORS.map(color=>{
      const top=v.discards[color].at(-1);
-     return <button key={color} className={`discard ${color} ${top?'has-cards':''}`} disabled={!myTurn||v.phase!=='draw'||!top||v.forbidden===color||busy} onClick={()=>act({type:'draw',source:color})} aria-label={`${labels[color]} 버림 더미에서 가져오기`}>
+     const discardHere=myTurn&&v.phase==='play'&&card?.color===color;
+     const drawHere=myTurn&&v.phase==='draw'&&!!top&&v.forbidden!==color;
+     return <button key={color} className={`discard ${color} ${top?'has-cards':''} ${discardHere?'possible':''}`} disabled={busy||(!discardHere&&!drawHere)} onClick={()=>discardHere&&card?act({type:'discard',cardId:card.id}):act({type:'draw',source:color})} aria-label={discardHere?`${labels[color]} 버림 더미에 선택한 카드 버리기`:`${labels[color]} 버림 더미에서 가져오기`}>
       {top?<span key={top.id} className={`discard-face illustrated ${color} ${!top.value?'investment':''}`}><CardFace card={top}/></span>:<span className="discard-empty">{symbols[color]}</span>}
-      <small>{labels[color]} · {v.discards[color].length}장</small>
+      <small>{discardHere?'여기에 버리기':`${labels[color]} · ${v.discards[color].length}장`}</small>
      </button>;
     })}</div>
    </div>
