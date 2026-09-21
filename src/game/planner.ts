@@ -1,6 +1,6 @@
 import {COLORS,canPlay,calculateExpeditionScore,createDeck,type Action,type Card,type Color,type Piles,type View} from './engine';
 
-export type Weights={future:number;risk:number;denial:number;tempo:number;drawThreshold:number};
+export type Weights={future:number;risk:number;denial:number;tempo:number;drawThreshold:number;retention?:number;sequence?:number;commitment?:number;safeProgress?:number};
 export const DEFAULT_WEIGHTS:Weights={future:.72,risk:.65,denial:.75,tempo:1.2,drawThreshold:1.1};
 export type Plan={value:number;cards:string[];colors:Color[];turns:number};
 const sum=(cards:Card[])=>cards.reduce((n,c)=>n+c.value,0);
@@ -100,16 +100,16 @@ export function rankActions(v:View,weights=DEFAULT_WEIGHTS):{action:Action;score
    const progress=weights.tempo+(budget<4?Math.max(0,gain)*.04:0);
    const lower=self.hand.filter(c=>c.color===card.color&&c.id!==card.id&&canPlay(ex,c)&&((c.value<card.value)||(!c.value&&card.value>0)));
    const skipped=lower.filter(c=>planned.has(c.id));
-   const sequenceCost=budget>lower.length+1?skipped.reduce((n,c)=>n+(c.value||8),0)*2:0;
+   const sequenceCost=budget>lower.length+1?skipped.reduce((n,c)=>n+(c.value||8),0)*(weights.sequence??2):0;
    const missingLower=unknown.some(c=>c.color===card.color&&c.value>(ex.at(-1)?.value??0)&&c.value<card.value);
    const supported=ex.length>0||sum(self.hand.filter(c=>c.color===card.color))>=20;
-   const safeProgress=supported&&planned.has(card.id)&&(!card.value||!missingLower)?6:0;
-   result.push({action,score:plan.value+progress-sequenceCost+(planned.has(card.id)?3:0)+safeProgress});
+   const safeProgress=supported&&planned.has(card.id)&&(!card.value||!missingLower)?(weights.safeProgress??6):0;
+   result.push({action,score:plan.value+progress-sequenceCost+(planned.has(card.id)?(weights.commitment??3):0)+safeProgress});
   }
   const action:Action={type:'discard',cardId:card.id};
   const next=afterPlay(v,action);
-  const retention=planned.has(card.id)?12:0;
-  result.push({action,score:planHand(next,Math.max(0,budget-1),weights,unknown).value-opponentGift(v,card)*Math.max(1.25,weights.denial)-retention});
+  const retention=planned.has(card.id)?(weights.retention??12):0;
+  result.push({action,score:planHand(next,Math.max(0,budget-1),weights,unknown).value-opponentGift(v,card)*Math.max(.8,weights.denial)-retention});
  }
  return result.sort((a,b)=>b.score-a.score);
 }

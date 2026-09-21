@@ -17,9 +17,10 @@ export function GameTable({v,send,busy,opponent,onReplay,onHome,host=true}:{v:Vi
   return <div className={`expeditions ${mine?'my-expeditions':'opponent-expeditions'}`} style={{'--stack-count':stackCount} as CSSProperties}>
    {COLORS.map(color=>{
     const cards=player.expeditions[color];
+    const multiplier=1+cards.filter(c=>c.value===0).length;
     const possible=mine&&card&&canPlay(cards,card,color)&&myTurn&&v.phase==='play';
     return <button key={color} className={`expedition ${color} ${possible?'possible':''}`} disabled={!possible||busy} onClick={()=>card&&act({type:'play',cardId:card.id,color})} aria-label={`${mine?'내':'상대'} ${labels[color]} 탐험대`}>
-     <span className="exp-label"><span>{symbols[color]} {labels[color]}</span><b>{calculateExpeditionScore(cards)}<small> 점</small></b></span>
+     <span className="exp-label"><span>{symbols[color]} {labels[color]}{multiplier>1&&<em className="investment-badge" aria-label={`투자 배율 ${multiplier}배`}>×{multiplier}</em>}</span><b>{calculateExpeditionScore(cards)}<small> 점</small></b></span>
      <ExpeditionStack cards={cards} color={color} possible={!!possible} gameKey={v.id+'-'+v.round}/>
      <span className="exp-foot">{cards.length?`${cards.length}장 · ×${1+cards.filter(x=>!x.value).length}`:'카드를 쌓아 탐험하세요'}</span>
     </button>;

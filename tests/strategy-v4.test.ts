@@ -32,6 +32,14 @@ for(const level of ['Normal','Hard'] as const){
   const g=fixture([c(3),c(5),c(10),c(2,'blue'),c(2,'white')],{red:[c(0),c(0,'red',1),c(2)]});
   assert.deepEqual(chooseAction(viewFor(g,0),level,()=>.37),{type:'play',cardId:c(3).id});
  });
+ test(`${level} does not open an isolated ten just because it is the largest card`,()=>{
+  const g=fixture([c(10),c(2,'blue'),c(3,'blue'),c(2,'green'),c(3,'green'),c(2,'white'),c(3,'white'),c(2,'yellow')]);
+  assert.notDeepEqual(chooseAction(viewFor(g,0),level,()=>.37),{type:'play',cardId:c(10).id});
+ });
+ test(`${level} can open high when the remaining three turns complete a profitable 8-9-10`,()=>{
+  const g=fixture([c(8),c(9),c(10),c(2,'blue')]);g.deck=g.deck.slice(0,6);
+  assert.deepEqual(chooseAction(viewFor(g,0),level,()=>.37),{type:'play',cardId:c(8).id});
+ });
 }
 test('public pickup raises inferred interest and passed cards are safe',()=>{
  const g=fixture([c(8)]);const v=viewFor(g,0);const before=opponentGift(v,c(8));
