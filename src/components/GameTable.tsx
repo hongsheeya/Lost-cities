@@ -33,7 +33,7 @@ export function GameTable({v,send,busy,opponent,onReplay,onHome,host=true}:{v:Vi
  }
  return <div className="game-layout">
   <section className="table-surface">
-   <div className="player-line"><div><span className="avatar">{opponent==='친구'?'02':'AI'}</span><strong>{opponent}</strong><span className="muted">{other.handCount}장의 비공개 손패</span></div><div className="card-backs">{Array.from({length:other.handCount},(_,i)=><i key={i}/>)}</div></div>
+   <div className={`player-line ${!myTurn?'active-turn':''}`}><div><span className="avatar">{opponent==='친구'?'02':'AI'}</span><strong>{opponent}</strong><span className="muted">{other.handCount}장의 비공개 손패</span></div><div className="card-backs">{Array.from({length:other.handCount},(_,i)=><i key={i}/>)}</div></div>
    {expeditions(other,false)}
    <div className="center-line"><span>공용 탐험 지도</span><div className="line"/><span>DRAW & DISCARD</span></div>
    <div className="draw-row">
@@ -49,7 +49,7 @@ export function GameTable({v,send,busy,opponent,onReplay,onHome,host=true}:{v:Vi
     })}</div>
    </div>
    <div className="action-feedback" aria-live="polite" aria-atomic="true"><span key={`${v.round}-${active?.revision??0}`} className="action-message"><span className={`action-badge ${active?.type??''}`}>{active?.type==='play'?'탐험':active?.type==='discard'?'버리기':active?.type==='draw'?'가져오기':'준비'}</span>{message}</span></div>
-   <div className="player-line mine"><div><span className="avatar">나</span><strong>나의 탐험대</strong></div><span className="muted">현재 <b>{COLORS.reduce((s,c)=>s+calculateExpeditionScore(me.expeditions[c]),0)}</b> 점</span></div>
+   <div className={`player-line mine ${myTurn?'active-turn':''}`}><div><span className="avatar">나</span><strong>나의 탐험대</strong></div><span className="muted">현재 <b>{COLORS.reduce((s,c)=>s+calculateExpeditionScore(me.expeditions[c]),0)}</b> 점</span></div>
    {expeditions(me,true)}
    <div key={`${v.round}-${v.turn}-${v.phase}`} className={`turn-banner ${myTurn?'active':''}`} role="status"><span>{myTurn?<Flag size={18}/>:<Compass size={18}/>} {myTurn?(v.phase==='play'?'당신의 차례':'카드를 한 장 가져오세요'):`${opponent}의 차례`}</span><small>{myTurn?(v.phase==='play'?'① 놓기 또는 버리기 → ② 가져오기':'드로우 덱 또는 버림 더미를 선택하세요'):'상대방이 탐험을 이어가고 있습니다.'}</small></div>
    <div className="hand-head"><strong>나의 손패 <small>{me.handCount}</small></strong><span>{card?`${labels[card.color]} ${card.value||'투자'} 선택됨`:'카드를 선택해 탐험을 이어가세요'}</span></div>

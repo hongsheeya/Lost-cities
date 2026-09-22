@@ -1,0 +1,2745 @@
+{
+  "weights": {
+    "future": 1.24,
+    "risk": 0.96,
+    "denial": 2.12,
+    "tempo": 1.44,
+    "drawThreshold": 2.5,
+    "retention": 2,
+    "sequence": 3.31,
+    "commitment": 0.33,
+    "safeProgress": 7.3
+  },
+  "rounds": 100,
+  "wins": 57,
+  "draws": 2,
+  "losses": 41,
+  "winRate": 0.58,
+  "meanScore": 42.14,
+  "previousMeanScore": 34.68,
+  "meanMargin": 7.460000000000001,
+  "openingDiscards": [
+    278,
+    179
+  ],
+  "highOpenLosses": [
+    0,
+    19
+  ],
+  "roundsAbove80": [
+    15,
+    9
+  ],
+  "losingExpeditions": [
+    88,
+    107
+  ],
+  "wagersPlayed": [
+    208,
+    230
+  ],
+  "maxDecisionMs": 5015.198499999999,
+  "eligible": true,
+  "rows": [
+    {
+      "seed": 3900000,
+      "seat": 0,
+      "score": 19,
+      "opponentScore": 19,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        15,
+        18
+      ],
+      "wagers": [
+        0,
+        5
+      ],
+      "maxDecisionMs": 3246.8383999999996,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900000,
+      "seat": 1,
+      "score": 24,
+      "opponentScore": 18,
+      "openingDiscards": [
+        4,
+        0
+      ],
+      "plays": [
+        16,
+        20
+      ],
+      "wagers": [
+        4,
+        1
+      ],
+      "maxDecisionMs": 3495.2166000000016,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900001,
+      "seat": 0,
+      "score": 59,
+      "opponentScore": 42,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        16,
+        18
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 4009.357,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900001,
+      "seat": 1,
+      "score": 39,
+      "opponentScore": 5,
+      "openingDiscards": [
+        0,
+        1
+      ],
+      "plays": [
+        17,
+        12
+      ],
+      "wagers": [
+        3,
+        3
+      ],
+      "maxDecisionMs": 3030.256800000003,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900002,
+      "seat": 0,
+      "score": 43,
+      "opponentScore": 42,
+      "openingDiscards": [
+        4,
+        1
+      ],
+      "plays": [
+        12,
+        13
+      ],
+      "wagers": [
+        1,
+        2
+      ],
+      "maxDecisionMs": 5015.198499999999,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900002,
+      "seat": 1,
+      "score": 138,
+      "opponentScore": 83,
+      "openingDiscards": [
+        1,
+        1
+      ],
+      "plays": [
+        19,
+        20
+      ],
+      "wagers": [
+        5,
+        2
+      ],
+      "maxDecisionMs": 2725.3557,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900003,
+      "seat": 0,
+      "score": 78,
+      "opponentScore": 46,
+      "openingDiscards": [
+        3,
+        5
+      ],
+      "plays": [
+        16,
+        11
+      ],
+      "wagers": [
+        1,
+        2
+      ],
+      "maxDecisionMs": 3642.982600000003,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3900003,
+      "seat": 1,
+      "score": 84,
+      "opponentScore": 80,
+      "openingDiscards": [
+        5,
+        5
+      ],
+      "plays": [
+        13,
+        17
+      ],
+      "wagers": [
+        2,
+        3
+      ],
+      "maxDecisionMs": 1511.3801999999996,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900004,
+      "seat": 0,
+      "score": 68,
+      "opponentScore": 38,
+      "openingDiscards": [
+        4,
+        0
+      ],
+      "plays": [
+        16,
+        12
+      ],
+      "wagers": [
+        1,
+        0
+      ],
+      "maxDecisionMs": 3066.105800000005,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3900004,
+      "seat": 1,
+      "score": 28,
+      "opponentScore": 2,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        20,
+        18
+      ],
+      "wagers": [
+        2,
+        3
+      ],
+      "maxDecisionMs": 3664.0911999999953,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900005,
+      "seat": 0,
+      "score": 14,
+      "opponentScore": 18,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        11,
+        13
+      ],
+      "wagers": [
+        0,
+        1
+      ],
+      "maxDecisionMs": 4415.846799999999,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900005,
+      "seat": 1,
+      "score": 13,
+      "opponentScore": 38,
+      "openingDiscards": [
+        2,
+        0
+      ],
+      "plays": [
+        9,
+        18
+      ],
+      "wagers": [
+        1,
+        0
+      ],
+      "maxDecisionMs": 3896.3422000000137,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900006,
+      "seat": 0,
+      "score": 85,
+      "opponentScore": 39,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        17,
+        19
+      ],
+      "wagers": [
+        4,
+        3
+      ],
+      "maxDecisionMs": 3697.884100000025,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900006,
+      "seat": 1,
+      "score": 45,
+      "opponentScore": 46,
+      "openingDiscards": [
+        3,
+        0
+      ],
+      "plays": [
+        15,
+        18
+      ],
+      "wagers": [
+        5,
+        2
+      ],
+      "maxDecisionMs": 2521.0473000000056,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 3900007,
+      "seat": 0,
+      "score": 38,
+      "opponentScore": 33,
+      "openingDiscards": [
+        2,
+        2
+      ],
+      "plays": [
+        12,
+        17
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 4497.015500000009,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900007,
+      "seat": 1,
+      "score": 24,
+      "opponentScore": 125,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        14,
+        21
+      ],
+      "wagers": [
+        3,
+        4
+      ],
+      "maxDecisionMs": 3498.8478999999934,
+      "highOpenLosses": [
+        0,
+        2
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900008,
+      "seat": 0,
+      "score": 7,
+      "opponentScore": 49,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        14,
+        14
+      ],
+      "wagers": [
+        2,
+        3
+      ],
+      "maxDecisionMs": 3671.7415000000037,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 3900008,
+      "seat": 1,
+      "score": 14,
+      "opponentScore": 55,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        14,
+        19
+      ],
+      "wagers": [
+        1,
+        4
+      ],
+      "maxDecisionMs": 3399.7704000000085,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900009,
+      "seat": 0,
+      "score": 34,
+      "opponentScore": 16,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        19,
+        17
+      ],
+      "wagers": [
+        1,
+        4
+      ],
+      "maxDecisionMs": 2617.142300000007,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900009,
+      "seat": 1,
+      "score": 56,
+      "opponentScore": 96,
+      "openingDiscards": [
+        2,
+        0
+      ],
+      "plays": [
+        16,
+        18
+      ],
+      "wagers": [
+        1,
+        2
+      ],
+      "maxDecisionMs": 3088.216400000005,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900010,
+      "seat": 0,
+      "score": 9,
+      "opponentScore": 24,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        12,
+        13
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 2545.1904000000004,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        3,
+        1
+      ]
+    },
+    {
+      "seed": 3900010,
+      "seat": 1,
+      "score": 26,
+      "opponentScore": 31,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        10,
+        18
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 4169.137200000001,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900011,
+      "seat": 0,
+      "score": 28,
+      "opponentScore": 10,
+      "openingDiscards": [
+        2,
+        1
+      ],
+      "plays": [
+        16,
+        16
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 3495.0933000000005,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900011,
+      "seat": 1,
+      "score": 4,
+      "opponentScore": 19,
+      "openingDiscards": [
+        1,
+        1
+      ],
+      "plays": [
+        11,
+        15
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 3310.729099999997,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900012,
+      "seat": 0,
+      "score": 20,
+      "opponentScore": 21,
+      "openingDiscards": [
+        4,
+        3
+      ],
+      "plays": [
+        12,
+        14
+      ],
+      "wagers": [
+        1,
+        2
+      ],
+      "maxDecisionMs": 3546.662500000006,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3900012,
+      "seat": 1,
+      "score": 19,
+      "opponentScore": 2,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        13,
+        15
+      ],
+      "wagers": [
+        0,
+        3
+      ],
+      "maxDecisionMs": 3508.0578000000023,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900013,
+      "seat": 0,
+      "score": 7,
+      "opponentScore": 6,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        18,
+        14
+      ],
+      "wagers": [
+        4,
+        1
+      ],
+      "maxDecisionMs": 3734.3418999999994,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900013,
+      "seat": 1,
+      "score": 91,
+      "opponentScore": 48,
+      "openingDiscards": [
+        3,
+        4
+      ],
+      "plays": [
+        17,
+        15
+      ],
+      "wagers": [
+        1,
+        3
+      ],
+      "maxDecisionMs": 2935.6275999999925,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900014,
+      "seat": 0,
+      "score": 6,
+      "opponentScore": 87,
+      "openingDiscards": [
+        2,
+        0
+      ],
+      "plays": [
+        17,
+        18
+      ],
+      "wagers": [
+        3,
+        3
+      ],
+      "maxDecisionMs": 3523.7758999999933,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900014,
+      "seat": 1,
+      "score": 75,
+      "opponentScore": 41,
+      "openingDiscards": [
+        1,
+        1
+      ],
+      "plays": [
+        18,
+        20
+      ],
+      "wagers": [
+        3,
+        4
+      ],
+      "maxDecisionMs": 2244.474000000002,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900015,
+      "seat": 0,
+      "score": 46,
+      "opponentScore": 40,
+      "openingDiscards": [
+        2,
+        0
+      ],
+      "plays": [
+        15,
+        18
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 3994.8332999999984,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900015,
+      "seat": 1,
+      "score": 23,
+      "opponentScore": 25,
+      "openingDiscards": [
+        5,
+        2
+      ],
+      "plays": [
+        14,
+        13
+      ],
+      "wagers": [
+        0,
+        3
+      ],
+      "maxDecisionMs": 3872.752300000022,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900016,
+      "seat": 0,
+      "score": 41,
+      "opponentScore": 15,
+      "openingDiscards": [
+        1,
+        0
+      ],
+      "plays": [
+        18,
+        17
+      ],
+      "wagers": [
+        4,
+        2
+      ],
+      "maxDecisionMs": 3054.650800000003,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900016,
+      "seat": 1,
+      "score": -1,
+      "opponentScore": 48,
+      "openingDiscards": [
+        0,
+        1
+      ],
+      "plays": [
+        16,
+        21
+      ],
+      "wagers": [
+        2,
+        4
+      ],
+      "maxDecisionMs": 3345.944599999988,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900017,
+      "seat": 0,
+      "score": 55,
+      "opponentScore": 36,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        18,
+        16
+      ],
+      "wagers": [
+        1,
+        3
+      ],
+      "maxDecisionMs": 3331.9984000000113,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900017,
+      "seat": 1,
+      "score": 86,
+      "opponentScore": 24,
+      "openingDiscards": [
+        2,
+        2
+      ],
+      "plays": [
+        18,
+        16
+      ],
+      "wagers": [
+        2,
+        1
+      ],
+      "maxDecisionMs": 3576.5126000000164,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900018,
+      "seat": 0,
+      "score": 10,
+      "opponentScore": 21,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        11,
+        15
+      ],
+      "wagers": [
+        0,
+        2
+      ],
+      "maxDecisionMs": 3691.8942999999854,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900018,
+      "seat": 1,
+      "score": 46,
+      "opponentScore": -15,
+      "openingDiscards": [
+        2,
+        0
+      ],
+      "plays": [
+        17,
+        18
+      ],
+      "wagers": [
+        2,
+        3
+      ],
+      "maxDecisionMs": 3287.4467000000004,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 3900019,
+      "seat": 0,
+      "score": 32,
+      "opponentScore": 35,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        11,
+        20
+      ],
+      "wagers": [
+        2,
+        1
+      ],
+      "maxDecisionMs": 161.0011999999988,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900019,
+      "seat": 1,
+      "score": 21,
+      "opponentScore": 41,
+      "openingDiscards": [
+        3,
+        4
+      ],
+      "plays": [
+        11,
+        9
+      ],
+      "wagers": [
+        2,
+        1
+      ],
+      "maxDecisionMs": 3300.194300000003,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900020,
+      "seat": 0,
+      "score": 12,
+      "opponentScore": 42,
+      "openingDiscards": [
+        5,
+        0
+      ],
+      "plays": [
+        11,
+        18
+      ],
+      "wagers": [
+        1,
+        3
+      ],
+      "maxDecisionMs": 2201.0044,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900020,
+      "seat": 1,
+      "score": 107,
+      "opponentScore": 13,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        14,
+        10
+      ],
+      "wagers": [
+        4,
+        0
+      ],
+      "maxDecisionMs": 3725.3814,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3900021,
+      "seat": 0,
+      "score": 79,
+      "opponentScore": 13,
+      "openingDiscards": [
+        3,
+        4
+      ],
+      "plays": [
+        13,
+        13
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 3744.5637000000024,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900021,
+      "seat": 1,
+      "score": 12,
+      "opponentScore": 30,
+      "openingDiscards": [
+        5,
+        1
+      ],
+      "plays": [
+        13,
+        16
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 2986.0198999999993,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900022,
+      "seat": 0,
+      "score": -4,
+      "opponentScore": 34,
+      "openingDiscards": [
+        3,
+        0
+      ],
+      "plays": [
+        16,
+        18
+      ],
+      "wagers": [
+        2,
+        3
+      ],
+      "maxDecisionMs": 4095.552899999995,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        3,
+        1
+      ]
+    },
+    {
+      "seed": 3900022,
+      "seat": 1,
+      "score": 42,
+      "opponentScore": 12,
+      "openingDiscards": [
+        2,
+        3
+      ],
+      "plays": [
+        18,
+        13
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 3866.8801999999996,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900023,
+      "seat": 0,
+      "score": 44,
+      "opponentScore": 7,
+      "openingDiscards": [
+        2,
+        3
+      ],
+      "plays": [
+        15,
+        15
+      ],
+      "wagers": [
+        2,
+        3
+      ],
+      "maxDecisionMs": 3500.902799999996,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900023,
+      "seat": 1,
+      "score": 0,
+      "opponentScore": 30,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        15,
+        17
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 3579.00529999999,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 3900024,
+      "seat": 0,
+      "score": 48,
+      "opponentScore": -6,
+      "openingDiscards": [
+        3,
+        0
+      ],
+      "plays": [
+        15,
+        17
+      ],
+      "wagers": [
+        2,
+        1
+      ],
+      "maxDecisionMs": 3667.4477000000043,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 3900024,
+      "seat": 1,
+      "score": 28,
+      "opponentScore": 46,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        14,
+        15
+      ],
+      "wagers": [
+        1,
+        1
+      ],
+      "maxDecisionMs": 4000.2614999999932,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900025,
+      "seat": 0,
+      "score": 7,
+      "opponentScore": 7,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        10,
+        14
+      ],
+      "wagers": [
+        0,
+        2
+      ],
+      "maxDecisionMs": 3249.068399999989,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900025,
+      "seat": 1,
+      "score": 11,
+      "opponentScore": 7,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        16,
+        10
+      ],
+      "wagers": [
+        2,
+        0
+      ],
+      "maxDecisionMs": 3734.854800000001,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900026,
+      "seat": 0,
+      "score": 9,
+      "opponentScore": 27,
+      "openingDiscards": [
+        2,
+        4
+      ],
+      "plays": [
+        14,
+        9
+      ],
+      "wagers": [
+        0,
+        1
+      ],
+      "maxDecisionMs": 3283.641399999993,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 3900026,
+      "seat": 1,
+      "score": 11,
+      "opponentScore": 27,
+      "openingDiscards": [
+        5,
+        0
+      ],
+      "plays": [
+        4,
+        20
+      ],
+      "wagers": [
+        0,
+        0
+      ],
+      "maxDecisionMs": 3415.2539999999863,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900027,
+      "seat": 0,
+      "score": 32,
+      "opponentScore": 20,
+      "openingDiscards": [
+        3,
+        4
+      ],
+      "plays": [
+        12,
+        9
+      ],
+      "wagers": [
+        1,
+        1
+      ],
+      "maxDecisionMs": 3648.419099999999,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900027,
+      "seat": 1,
+      "score": 96,
+      "opponentScore": 51,
+      "openingDiscards": [
+        5,
+        1
+      ],
+      "plays": [
+        13,
+        17
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 1912.0590000000084,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900028,
+      "seat": 0,
+      "score": 30,
+      "opponentScore": 25,
+      "openingDiscards": [
+        3,
+        4
+      ],
+      "plays": [
+        14,
+        12
+      ],
+      "wagers": [
+        3,
+        1
+      ],
+      "maxDecisionMs": 3500.5369000000064,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900028,
+      "seat": 1,
+      "score": 59,
+      "opponentScore": 67,
+      "openingDiscards": [
+        3,
+        4
+      ],
+      "plays": [
+        18,
+        13
+      ],
+      "wagers": [
+        1,
+        3
+      ],
+      "maxDecisionMs": 2730.680299999978,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900029,
+      "seat": 0,
+      "score": 32,
+      "opponentScore": 3,
+      "openingDiscards": [
+        0,
+        1
+      ],
+      "plays": [
+        19,
+        9
+      ],
+      "wagers": [
+        1,
+        0
+      ],
+      "maxDecisionMs": 3072.2685000000347,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900029,
+      "seat": 1,
+      "score": 101,
+      "opponentScore": 108,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        19,
+        18
+      ],
+      "wagers": [
+        5,
+        4
+      ],
+      "maxDecisionMs": 3233.829299999983,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900030,
+      "seat": 0,
+      "score": 11,
+      "opponentScore": 45,
+      "openingDiscards": [
+        4,
+        1
+      ],
+      "plays": [
+        11,
+        18
+      ],
+      "wagers": [
+        1,
+        2
+      ],
+      "maxDecisionMs": 3596.7042000000074,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900030,
+      "seat": 1,
+      "score": 9,
+      "opponentScore": 24,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        12,
+        9
+      ],
+      "wagers": [
+        0,
+        2
+      ],
+      "maxDecisionMs": 3472.3754999999946,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 3900031,
+      "seat": 0,
+      "score": 45,
+      "opponentScore": 25,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        17,
+        15
+      ],
+      "wagers": [
+        2,
+        4
+      ],
+      "maxDecisionMs": 3549.423699999985,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 3900031,
+      "seat": 1,
+      "score": 22,
+      "opponentScore": 12,
+      "openingDiscards": [
+        2,
+        2
+      ],
+      "plays": [
+        15,
+        12
+      ],
+      "wagers": [
+        3,
+        0
+      ],
+      "maxDecisionMs": 2940.6630000000005,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900032,
+      "seat": 0,
+      "score": 45,
+      "opponentScore": 15,
+      "openingDiscards": [
+        4,
+        3
+      ],
+      "plays": [
+        13,
+        8
+      ],
+      "wagers": [
+        1,
+        1
+      ],
+      "maxDecisionMs": 2895.605500000005,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900032,
+      "seat": 1,
+      "score": 0,
+      "opponentScore": 23,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        9,
+        14
+      ],
+      "wagers": [
+        0,
+        0
+      ],
+      "maxDecisionMs": 3360.136499999964,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900033,
+      "seat": 0,
+      "score": 22,
+      "opponentScore": 38,
+      "openingDiscards": [
+        3,
+        0
+      ],
+      "plays": [
+        14,
+        17
+      ],
+      "wagers": [
+        2,
+        1
+      ],
+      "maxDecisionMs": 3055.78959999996,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900033,
+      "seat": 1,
+      "score": 62,
+      "opponentScore": 8,
+      "openingDiscards": [
+        2,
+        2
+      ],
+      "plays": [
+        17,
+        22
+      ],
+      "wagers": [
+        3,
+        4
+      ],
+      "maxDecisionMs": 2827.0543999999645,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900034,
+      "seat": 0,
+      "score": 49,
+      "opponentScore": 55,
+      "openingDiscards": [
+        1,
+        2
+      ],
+      "plays": [
+        20,
+        17
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 3149.246899999969,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900034,
+      "seat": 1,
+      "score": 95,
+      "opponentScore": 45,
+      "openingDiscards": [
+        1,
+        2
+      ],
+      "plays": [
+        19,
+        14
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 2818.996600000013,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900035,
+      "seat": 0,
+      "score": 24,
+      "opponentScore": 4,
+      "openingDiscards": [
+        1,
+        1
+      ],
+      "plays": [
+        20,
+        17
+      ],
+      "wagers": [
+        1,
+        5
+      ],
+      "maxDecisionMs": 3118.0495999999694,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900035,
+      "seat": 1,
+      "score": 1,
+      "opponentScore": 27,
+      "openingDiscards": [
+        1,
+        0
+      ],
+      "plays": [
+        18,
+        17
+      ],
+      "wagers": [
+        2,
+        3
+      ],
+      "maxDecisionMs": 2622.833400000003,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900036,
+      "seat": 0,
+      "score": 43,
+      "opponentScore": 100,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        15,
+        24
+      ],
+      "wagers": [
+        2,
+        5
+      ],
+      "maxDecisionMs": 3092.565200000012,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 3900036,
+      "seat": 1,
+      "score": 36,
+      "opponentScore": 44,
+      "openingDiscards": [
+        3,
+        2
+      ],
+      "plays": [
+        15,
+        16
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 3039.2087000000174,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900037,
+      "seat": 0,
+      "score": 53,
+      "opponentScore": -17,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        13,
+        13
+      ],
+      "wagers": [
+        1,
+        2
+      ],
+      "maxDecisionMs": 2698.499599999981,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": 3900037,
+      "seat": 1,
+      "score": 100,
+      "opponentScore": 98,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        18,
+        20
+      ],
+      "wagers": [
+        4,
+        3
+      ],
+      "maxDecisionMs": 2829.335699999996,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900038,
+      "seat": 0,
+      "score": 44,
+      "opponentScore": 26,
+      "openingDiscards": [
+        4,
+        0
+      ],
+      "plays": [
+        16,
+        17
+      ],
+      "wagers": [
+        2,
+        1
+      ],
+      "maxDecisionMs": 3140.3213000000105,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900038,
+      "seat": 1,
+      "score": 17,
+      "opponentScore": 61,
+      "openingDiscards": [
+        2,
+        0
+      ],
+      "plays": [
+        16,
+        16
+      ],
+      "wagers": [
+        1,
+        3
+      ],
+      "maxDecisionMs": 3129.8740000000107,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900039,
+      "seat": 0,
+      "score": -8,
+      "opponentScore": 28,
+      "openingDiscards": [
+        5,
+        1
+      ],
+      "plays": [
+        8,
+        18
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 3637.9641999999876,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900039,
+      "seat": 1,
+      "score": 39,
+      "opponentScore": -6,
+      "openingDiscards": [
+        1,
+        1
+      ],
+      "plays": [
+        17,
+        15
+      ],
+      "wagers": [
+        1,
+        3
+      ],
+      "maxDecisionMs": 3550.8546000000206,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900040,
+      "seat": 0,
+      "score": 48,
+      "opponentScore": 34,
+      "openingDiscards": [
+        2,
+        5
+      ],
+      "plays": [
+        17,
+        12
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 3305.078200000047,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900040,
+      "seat": 1,
+      "score": 72,
+      "opponentScore": 60,
+      "openingDiscards": [
+        4,
+        2
+      ],
+      "plays": [
+        15,
+        12
+      ],
+      "wagers": [
+        2,
+        4
+      ],
+      "maxDecisionMs": 2963.4536999999546,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900041,
+      "seat": 0,
+      "score": 26,
+      "opponentScore": -16,
+      "openingDiscards": [
+        4,
+        1
+      ],
+      "plays": [
+        14,
+        12
+      ],
+      "wagers": [
+        0,
+        3
+      ],
+      "maxDecisionMs": 2893.687799999956,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900041,
+      "seat": 1,
+      "score": 67,
+      "opponentScore": 58,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        15,
+        19
+      ],
+      "wagers": [
+        3,
+        1
+      ],
+      "maxDecisionMs": 2897.5494999999646,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900042,
+      "seat": 0,
+      "score": 90,
+      "opponentScore": 46,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        15,
+        16
+      ],
+      "wagers": [
+        4,
+        4
+      ],
+      "maxDecisionMs": 3029.613399999973,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900042,
+      "seat": 1,
+      "score": 73,
+      "opponentScore": 32,
+      "openingDiscards": [
+        1,
+        2
+      ],
+      "plays": [
+        18,
+        14
+      ],
+      "wagers": [
+        4,
+        3
+      ],
+      "maxDecisionMs": 2956.808800000057,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900043,
+      "seat": 0,
+      "score": 50,
+      "opponentScore": 20,
+      "openingDiscards": [
+        1,
+        2
+      ],
+      "plays": [
+        18,
+        9
+      ],
+      "wagers": [
+        2,
+        0
+      ],
+      "maxDecisionMs": 3075.4713999999803,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900043,
+      "seat": 1,
+      "score": 62,
+      "opponentScore": 36,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        19,
+        18
+      ],
+      "wagers": [
+        3,
+        3
+      ],
+      "maxDecisionMs": 2951.1973,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 3900044,
+      "seat": 0,
+      "score": 50,
+      "opponentScore": 41,
+      "openingDiscards": [
+        0,
+        2
+      ],
+      "plays": [
+        17,
+        16
+      ],
+      "wagers": [
+        4,
+        2
+      ],
+      "maxDecisionMs": 3397.2041000000318,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900044,
+      "seat": 1,
+      "score": 32,
+      "opponentScore": 35,
+      "openingDiscards": [
+        5,
+        1
+      ],
+      "plays": [
+        14,
+        18
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 3012.758299999987,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3900045,
+      "seat": 0,
+      "score": 96,
+      "opponentScore": 93,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        17,
+        16
+      ],
+      "wagers": [
+        2,
+        5
+      ],
+      "maxDecisionMs": 2958.765300000028,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900045,
+      "seat": 1,
+      "score": 82,
+      "opponentScore": 13,
+      "openingDiscards": [
+        2,
+        2
+      ],
+      "plays": [
+        16,
+        17
+      ],
+      "wagers": [
+        3,
+        2
+      ],
+      "maxDecisionMs": 2917.6070999999647,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3900046,
+      "seat": 0,
+      "score": 107,
+      "opponentScore": 67,
+      "openingDiscards": [
+        3,
+        1
+      ],
+      "plays": [
+        21,
+        19
+      ],
+      "wagers": [
+        4,
+        7
+      ],
+      "maxDecisionMs": 2371.8360000000102,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900046,
+      "seat": 1,
+      "score": 4,
+      "opponentScore": 6,
+      "openingDiscards": [
+        2,
+        5
+      ],
+      "plays": [
+        15,
+        10
+      ],
+      "wagers": [
+        3,
+        1
+      ],
+      "maxDecisionMs": 2921.636300000013,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        3,
+        1
+      ]
+    },
+    {
+      "seed": 3900047,
+      "seat": 0,
+      "score": 43,
+      "opponentScore": 48,
+      "openingDiscards": [
+        2,
+        4
+      ],
+      "plays": [
+        15,
+        13
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 2943.667199999967,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900047,
+      "seat": 1,
+      "score": 19,
+      "opponentScore": 60,
+      "openingDiscards": [
+        5,
+        3
+      ],
+      "plays": [
+        9,
+        19
+      ],
+      "wagers": [
+        1,
+        4
+      ],
+      "maxDecisionMs": 2816.872299999988,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900048,
+      "seat": 0,
+      "score": 70,
+      "opponentScore": 53,
+      "openingDiscards": [
+        2,
+        0
+      ],
+      "plays": [
+        16,
+        19
+      ],
+      "wagers": [
+        4,
+        4
+      ],
+      "maxDecisionMs": 3298.065500000026,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3900048,
+      "seat": 1,
+      "score": 47,
+      "opponentScore": 30,
+      "openingDiscards": [
+        3,
+        3
+      ],
+      "plays": [
+        13,
+        15
+      ],
+      "wagers": [
+        2,
+        2
+      ],
+      "maxDecisionMs": 3477.5483999999706,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3900049,
+      "seat": 0,
+      "score": 32,
+      "opponentScore": 33,
+      "openingDiscards": [
+        1,
+        3
+      ],
+      "plays": [
+        16,
+        13
+      ],
+      "wagers": [
+        2,
+        1
+      ],
+      "maxDecisionMs": 3636.762700000021,
+      "highOpenLosses": [
+        0,
+        1
+      ],
+      "losses": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3900049,
+      "seat": 1,
+      "score": 125,
+      "opponentScore": 52,
+      "openingDiscards": [
+        2,
+        1
+      ],
+      "plays": [
+        18,
+        20
+      ],
+      "wagers": [
+        3,
+        4
+      ],
+      "maxDecisionMs": 3792.5203999999794,
+      "highOpenLosses": [
+        0,
+        0
+      ],
+      "losses": [
+        0,
+        2
+      ]
+    }
+  ]
+}

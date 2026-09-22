@@ -1,0 +1,11 @@
+{
+  "future": 1.24,
+  "risk": 0.96,
+  "denial": 2.12,
+  "tempo": 1.44,
+  "drawThreshold": 2.5,
+  "retention": 2,
+  "sequence": 3.31,
+  "commitment": 0.33,
+  "safeProgress": 7.3
+}

@@ -1,6 +1,6 @@
 import {COLORS,canPlay,calculateExpeditionScore,createDeck,type Action,type Card,type Color,type Piles,type View} from './engine';
 
-export type Weights={future:number;risk:number;denial:number;tempo:number;drawThreshold:number;retention?:number;sequence?:number;commitment?:number;safeProgress?:number};
+export type Weights={future:number;risk:number;denial:number;tempo:number;drawThreshold:number;retention?:number;sequence?:number;commitment?:number;safeProgress?:number;patience?:number;wagerOption?:number};
 export const DEFAULT_WEIGHTS:Weights={future:.72,risk:.65,denial:.75,tempo:1.2,drawThreshold:1.1};
 export type Plan={value:number;cards:string[];colors:Color[];turns:number};
 const sum=(cards:Card[])=>cards.reduce((n,c)=>n+c.value,0);
@@ -41,6 +41,11 @@ export function planHand(v:View,budget=turnBudget(v),weights=DEFAULT_WEIGHTS,unk
    const probability=Math.min(.40,remaining/Math.max(1,unknown.length)*weights.future*contest);
    const futureCount=Math.min(remaining,candidates.length*probability);
    const futureSum=sum(candidates)*(candidates.length?futureCount/candidates.length:0);
+   // Before the first number, future wagers are still usable. Once a number is
+   // laid, that multiplier opportunity is irreversibly lost.
+   const openWagers=last===0?unknown.filter(c=>c.color===color&&c.value===0).length:0;
+   const futureWagers=Math.min(Math.max(0,remaining-futureCount),openWagers*probability);
+   const wagerOption=Math.max(0,sum(combined)+futureSum-20)*futureWagers*(weights.wagerOption??.8);
    const futureBonus=combined.length<8&&combined.length+futureCount>=8?12:0;
    const variance=candidates.reduce((n,c)=>n+c.value*c.value*probability*(1-probability),0);
    const exposure=Math.max(0,20-sum(combined));
@@ -50,8 +55,8 @@ export function planHand(v:View,budget=turnBudget(v),weights=DEFAULT_WEIGHTS,unk
    // Previously the opening surcharge vanished after playing one wager, which
    // made keeping two wagers look worse than discarding them and playing one.
    const wagerRisk=Math.max(0,20-sum(combined)-futureSum)*Math.max(0,multiplier-1)*.55;
-   const value=exact+futureSum*multiplier+futureBonus-risk-wagerRisk;
-   const reserved=Math.min(remaining,Math.ceil(futureCount));
+   const value=exact+futureSum*multiplier+futureBonus+wagerOption-risk-wagerRisk;
+   const reserved=Math.min(remaining,Math.ceil(futureCount+(wagerOption>0?futureWagers:0)));
    options.push({value:Math.max(cost===0?base:-Infinity,value),cards:chosen.map(c=>c.id),colors:combined.length?[color]:[],turns:cost+reserved});
   }
   const next:(Plan|null)[]=Array(limit+1).fill(null);
@@ -92,19 +97,36 @@ export function rankActions(v:View,weights=DEFAULT_WEIGHTS):{action:Action;score
  const result:{action:Action;score:number}[]=[];
  for(const card of self.hand){
   if(canPlay(self.expeditions[card.color],card)){
+   const ex=self.expeditions[card.color];
+   // Do not buy an expedition whose BEST attainable finish still loses points.
+   // Unseen cards include the opponent's hidden hand, so this is an upper bound.
+   const reachable=[card,...self.hand.filter(c=>c.id!==card.id&&c.color===card.color&&c.value>card.value),...unknown.filter(c=>c.color===card.color&&c.value>card.value)];
+   const ceiling=reachable.sort((a,b)=>b.value-a.value).slice(0,budget).reduce((n,c)=>n+c.value,0);
+   const firstNumber=(ex.at(-1)?.value??0)===0;
+   const secured=card.value+self.hand.filter(c=>c.id!==card.id&&c.color===card.color&&c.value>card.value).reduce((n,c)=>n+c.value,0);
+   const speculativeHigh=firstNumber&&card.value>=7&&secured<20&&(!ex.length||budget>3);
+   if(!speculativeHigh&&(ex.length||card.value===0||ceiling>=20)){
    const action:Action={type:'play',cardId:card.id};
    const next=afterPlay(v,action);
    const plan=planHand(next,Math.max(0,budget-1),weights,unknown);
-   const ex=self.expeditions[card.color];
    const gain=calculateExpeditionScore([...ex,card])-calculateExpeditionScore(ex);
-   const progress=weights.tempo+(budget<4?Math.max(0,gain)*.04:0);
+   // Rewards only break near-ties; they must not purchase a negative expedition.
+   const progress=Math.min(.35,weights.tempo*.08)+(budget<4?Math.max(0,gain)*.01:0);
    const lower=self.hand.filter(c=>c.color===card.color&&c.id!==card.id&&canPlay(ex,c)&&((c.value<card.value)||(!c.value&&card.value>0)));
    const skipped=lower.filter(c=>planned.has(c.id));
    const sequenceCost=budget>lower.length+1?skipped.reduce((n,c)=>n+(c.value||8),0)*(weights.sequence??2):0;
    const missingLower=unknown.some(c=>c.color===card.color&&c.value>(ex.at(-1)?.value??0)&&c.value<card.value);
    const supported=ex.length>0||sum(self.hand.filter(c=>c.color===card.color))>=20;
-   const safeProgress=supported&&planned.has(card.id)&&(!card.value||!missingLower)?(weights.safeProgress??6):0;
-   result.push({action,score:plan.value+progress-sequenceCost+(planned.has(card.id)?(weights.commitment??3):0)+safeProgress});
+   const safeProgress=supported&&planned.has(card.id)&&(!card.value||!missingLower)?Math.min(.65,(weights.safeProgress??6)*.08):0;
+   const slack=Math.max(0,budget-target.cards.length);
+   const acquisition=Math.min(.45,slack/Math.max(1,unknown.length));
+   const multiplier=1+ex.filter(c=>!c.value).length;
+   const lostLow=unknown.filter(c=>c.color===card.color&&c.value>(ex.at(-1)?.value??0)&&c.value<card.value);
+   const visibleLow=v.discards[card.color].at(-1);
+   const visibleValue=visibleLow&&canPlay(ex,visibleLow)&&visibleLow.value<card.value?visibleLow.value:0;
+   const waitingValue=(sum(lostLow)*acquisition+visibleValue)*multiplier*(weights.patience??1);
+   result.push({action,score:plan.value+progress-sequenceCost+safeProgress-waitingValue});
+   }
   }
   const action:Action={type:'discard',cardId:card.id};
   const next=afterPlay(v,action);

@@ -12,7 +12,8 @@ export const symbols:Record<Color,string> = {red:'▲',blue:'≈',green:'♧',ye
 export const piles = ():Piles => Object.fromEntries(COLORS.map(c=>[c,[] as Card[]])) as Piles;
 export function createDeck():Card[] { return COLORS.flatMap(color=>Array.from({length:12},(_,i)=>({id:`${color}-${i}`,color,value:i<3?0:i-1}))); }
 export function random():number {const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}
-export function shuffle(cards:Card[], rng=random):Card[] {const a=[...cards];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function uniformIndex(size:number):number {const limit=Math.floor(4294967296/size)*size,a=new Uint32Array(1);do{crypto.getRandomValues(a);}while(a[0]>=limit);return a[0]%size;}
+export function shuffle(cards:Card[], rng=random):Card[] {const a=[...cards];for(let i=a.length-1;i>0;i--){const j=rng===random?uniformIndex(i+1):Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function calculateExpeditionScore(cards:Card[]):number {if(!cards.length)return 0;return (cards.reduce((s,c)=>s+c.value,0)-20)*(1+cards.filter(c=>c.value===0).length)+(cards.length>=8?20:0);}
 export function canPlay(cards:Card[],card:Card,color=card.color):boolean {if(card.color!==color||cards.some(c=>c.color!==color))return false;const last=cards.at(-1)?.value??0;return card.value===0?last===0&&cards.length<3:card.value>last;}
 export function newGame(rng=random):Game {return deal({id:crypto.randomUUID(),players:[] as unknown as [Player,Player],deck:[],discards:piles(),turn:0,phase:'play',round:1,results:[],forbidden:null,log:[],discarded:[[],[]],revision:0},rng);}

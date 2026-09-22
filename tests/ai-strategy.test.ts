@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {applyAction,newGame,viewFor,piles,type Card} from '../src/game/engine.ts';
 import {chooseAction} from '../src/game/ai.ts';
-const card=(value:number,color:Card['color']='red'):Card=>({id:`${color}-fixture-${value}`,value,color});
+// Use real deck identities so public cards are excluded from unseen-card estimates.
+const card=(value:number,color:Card['color']='red'):Card=>({id:`${color}-${value===0?0:value+1}`,value,color});
 for(const level of ['Normal','Hard'] as const){
  test(`${level} starts a profitable sequence before recycling weak cards`,()=>{
   const g=newGame();g.players[0].hand=[card(0),card(2),card(5),card(8),card(10),card(2,'blue'),card(2,'white'),card(3,'yellow')];
@@ -25,7 +26,7 @@ for(const level of ['Normal','Hard'] as const){
    while(g.phase!=='result'){
     const a=g.turn===0?{type:'discard' as const,cardId:g.players[0].hand[0].id}:chooseAction(viewFor(g,1),level,rng);
     if(g.turn===1){turns++;if(a.type==='play')plays++;}
-    const actor=g.turn;g=applyAction(g,actor,a);g=applyAction(g,actor,{type:'draw',source:'deck'});
+    const actor=g.turn;g=applyAction(g,actor,a);g=applyAction(g,actor,actor===1?chooseAction(viewFor(g,actor),level,rng):{type:'draw',source:'deck'});
     assert.ok(++steps<100);
    }
   }

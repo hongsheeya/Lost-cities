@@ -13,7 +13,7 @@ export function useActionFeedback(view:View,opponent:string) {
    setQueue([]);setActive(null);setNewCards([]);
   }else if(view.revision>last.current.revision){
    const events=(view.events??[]).filter(e=>e.revision>last.current.revision);
-   setQueue(q=>[...q,...events].slice(-8));
+   if(!events.length){setQueue([]);setActive(null);}else setQueue(q=>[...q,...events].slice(-8));
    setNewCards(ids.filter(id=>!hand.current.includes(id)));
   }
   hand.current=ids;last.current={id:view.id,round:view.round,revision:view.revision};

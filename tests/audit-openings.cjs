@@ -1,0 +1,5 @@
+const fs=require('fs'),E=require('../.sites-runtime/ai/engine.cjs'),A=require('./baselines/ai-v5.cjs');
+function rng(n){return()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
+const bad=[];let points=0,starts=0;
+for(let seed=51001;seed<51101;seed++){let g=E.newGame(rng(seed)),r=rng(seed+991),records=[],turns=[0,0];while(g.phase!=='result'){const actor=g.turn,v=E.viewFor(g,actor),a=A.chooseAction(v,'Normal',r);if(a.type==='play'){const c=g.players[actor].hand.find(c=>c.id===a.cardId);if(!g.players[actor].expeditions[c.color].length&&c.value>=7){starts++;records.push({seed,actor,turn:turns[actor],v,card:c})}}if(a.type==='play'||a.type==='discard')turns[actor]++;g=E.applyAction(g,actor,a)}points+=g.results[0].totals[0];for(const x of records){const final=g.results[0].scores[x.actor][x.card.color];if(final<0)bad.push({...x,final,cards:g.players[x.actor].expeditions[x.card.color]})}}
+fs.writeFileSync('reports/opening-failures-v5.json',JSON.stringify(bad,null,2));console.log({points:points/100,starts,bad:bad.length});for(const x of bad.slice(0,5))console.log(x.seed,x.turn,x.card,x.v.deckCount,x.v.players[x.actor].hand,x.final,x.cards);

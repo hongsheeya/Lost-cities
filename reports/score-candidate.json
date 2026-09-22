@@ -1,0 +1,12 @@
+{
+  "future": 1.32,
+  "risk": 1.1,
+  "denial": 2.61,
+  "tempo": 1.8,
+  "drawThreshold": 2.5,
+  "retention": 3.47,
+  "sequence": 3.33,
+  "safeProgress": 6.85,
+  "patience": 1.12,
+  "wagerOption": 1
+}
