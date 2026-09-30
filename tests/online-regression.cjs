@@ -15,8 +15,8 @@ const fs=require('node:fs');
   if(await p.locator('.result').count()){rounds++;if(rounds===3)break;await p.getByRole('button',{name:/다음 라운드/}).click();continue;}
   const cards=p.locator('.hand .card:enabled');
   if(await cards.count()){
-   await cards.first().click();const play=p.getByRole('button',{name:'탐험대에 놓기',exact:true});
-   if(!played&&await play.isEnabled()){await play.click();played=true;}else await p.getByRole('button',{name:'카드 버리기',exact:true}).click();
+   await cards.first().click();const play=p.locator('.my-expeditions .expedition:enabled').first();
+   if(!played&&await play.count()){await play.click();played=true;}else await p.getByRole('button',{name:/버림 더미에 선택한 카드 버리기/}).click();
    await p.getByRole('button',{name:'덱에서 가져오기',exact:true}).click();moves++;
   }else await p.waitForTimeout(100);
   assert.ok(moves<400);
@@ -40,7 +40,7 @@ const fs=require('node:fs');
   let active=null;for(const page of [p,q])if(await page.locator('.hand .card:enabled').count()){active=page;break;}
   if(!active){await p.waitForTimeout(100);continue;}
   await active.locator('.hand .card:enabled').first().click();
-  if(onlineMoves===0)await active.getByRole('button',{name:'탐험대에 놓기',exact:true}).click();else await active.getByRole('button',{name:'카드 버리기',exact:true}).click();
+  if(onlineMoves===0)await active.locator('.my-expeditions .expedition:enabled').first().click();else await active.getByRole('button',{name:/버림 더미에 선택한 카드 버리기/}).click();
   await active.getByRole('button',{name:'덱에서 가져오기',exact:true}).click();onlineMoves++;if(onlineMoves%20===0)console.log("online moves",onlineMoves);
   assert.ok(onlineMoves<300);
  }

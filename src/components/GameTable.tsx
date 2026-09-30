@@ -1,5 +1,5 @@
 import {useState,type CSSProperties} from 'react';
-import {Flag,Layers,ArrowDown,Compass} from 'lucide-react';
+import {Flag,Layers,Compass} from 'lucide-react';
 import {COLORS,labels,symbols,calculateExpeditionScore,canPlay,type View,type Action} from '../game/engine';
 import {Card,CardFace} from './Card';
 import {useActionFeedback} from './useActionFeedback';
@@ -52,9 +52,8 @@ export function GameTable({v,send,busy,opponent,onReplay,onHome,host=true}:{v:Vi
    <div className={`player-line mine ${myTurn?'active-turn':''}`}><div><span className="avatar">나</span><strong>나의 탐험대</strong></div><span className="muted">현재 <b>{COLORS.reduce((s,c)=>s+calculateExpeditionScore(me.expeditions[c]),0)}</b> 점</span></div>
    {expeditions(me,true)}
    <div key={`${v.round}-${v.turn}-${v.phase}`} className={`turn-banner ${myTurn?'active':''}`} role="status"><span>{myTurn?<Flag size={18}/>:<Compass size={18}/>} {myTurn?(v.phase==='play'?'당신의 차례':'카드를 한 장 가져오세요'):`${opponent}의 차례`}</span><small>{myTurn?(v.phase==='play'?'① 놓기 또는 버리기 → ② 가져오기':'드로우 덱 또는 버림 더미를 선택하세요'):'상대방이 탐험을 이어가고 있습니다.'}</small></div>
-   <div className="hand-head"><strong>나의 손패 <small>{me.handCount}</small></strong><span>{card?`${labels[card.color]} ${card.value||'투자'} 선택됨`:'카드를 선택해 탐험을 이어가세요'}</span></div>
-   <div className="hand">{[...me.hand].sort((a,b)=>COLORS.indexOf(a.color)-COLORS.indexOf(b.color)||a.value-b.value).map(c=><Card key={`${v.id}-${v.round}-${c.id}`} card={c} newlyDrawn={newCards.includes(c.id)} selected={selected===c.id} disabled={!myTurn||v.phase!=='play'||busy} onClick={()=>setSelected(selected===c.id?null:c.id)}/>)}</div>
-   <div className="hand-actions"><button className="primary" disabled={!card||!myTurn||busy||!canPlay(me.expeditions[card.color],card)} onClick={()=>card&&act({type:'play',cardId:card.id})}><Flag size={16}/> 탐험대에 놓기</button><button className="secondary" disabled={!card||!myTurn||busy} onClick={()=>card&&act({type:'discard',cardId:card.id})}><ArrowDown size={16}/> 카드 버리기</button></div>
+   <div className="hand-head"><strong>나의 손패 <small>{me.handCount}</small></strong><span>{card?`${labels[card.color]} ${card.value||'투자'} 선택됨`:'더블 클릭으로 놓기 · 선택 후 더미에 버리기'}</span></div>
+   <div className="hand">{[...me.hand].sort((a,b)=>COLORS.indexOf(a.color)-COLORS.indexOf(b.color)||a.value-b.value).map(c=><Card key={`${v.id}-${v.round}-${c.id}`} card={c} newlyDrawn={newCards.includes(c.id)} selected={selected===c.id} disabled={!myTurn||v.phase!=='play'||busy} onClick={()=>setSelected(c.id)} onDoubleClick={()=>{if(myTurn&&v.phase==='play'&&!busy&&canPlay(me.expeditions[c.color],c))act({type:'play',cardId:c.id});}}/>)}</div>
   </section>
   <aside className="game-aside"><div className="aside-section"><p className="eyebrow">EXPEDITION JOURNAL</p><h2>탐험 기록</h2><div className="round-dots">{[1,2,3].map(n=><span className={n===v.round?'current':''} key={n}>0{n}</span>)}</div><div className="score-pair"><span>나<b>{totals[v.me]}</b></span><span>{opponent}<b>{totals[1-v.me]}</b></span></div><small>완료한 라운드의 누적 점수</small></div><div className="aside-section"><Layers size={22}/><h3>한 장의 선택, 새로운 탐험.</h3><p>같은 색상의 카드를 오름차순으로 쌓으세요. 투자 카드는 숫자 카드보다 먼저!</p><div className="formula">(합계 − 20) × 투자 배율<br/><small>8장 이상 탐험하면 +20점</small></div></div><div className="aside-section logs"><p className="eyebrow">최근 발자취</p>{v.log.map((l,i)=><p key={i}>{l.replace(`플레이어 ${v.me+1}`,'나').replace(`플레이어 ${2-v.me}`,opponent)}</p>)}</div></aside>
  </div>;
